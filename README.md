@@ -41,7 +41,7 @@ Repozitoriyda **Settings → Secrets and variables → Actions → New repositor
 
 ## Qo'shimcha sozlamalar (shart emas)
 - **Kanallar ro'yxatini o'zgartirish:** `collector.py` faylining boshidagi `DONOR_CHANNELS` ro'yxatini tahrirlang.
-- **Gemini modelini tanlash:** standart holatda `gemini-flash-latest` (eng so'nggi Flash modeli) ishlatiladi. Boshqasini xohlasangiz, **Settings → Secrets and variables → Actions → Variables** bo'limida `GEMINI_MODEL` nomli o'zgaruvchi yarating.
+- **Gemini modelini tanlash:** standart holatda `gemini-3.5-flash-lite` ishlatiladi, u bepul kalit bilan kuniga 500 tagacha postni tekshira oladi (oddiy Flash bepul tarifda kuniga atigi 20 ta beradi). Boshqasini xohlasangiz, **Settings → Secrets and variables → Actions → Variables** bo'limida `GEMINI_MODEL` nomli o'zgaruvchi yarating.
 
 ## Muammo bo'lsa
 - **"yangi post yo'q (yoki kanalning veb-sahifasi yopiq)"**: ba'zi kanallar veb-ko'rinishni o'chirib qo'ygan bo'ladi. Buni `https://t.me/s/KANAL_NOMI` manzilini brauzerda ochib tekshiring.

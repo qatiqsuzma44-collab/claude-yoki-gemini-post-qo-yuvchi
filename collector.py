@@ -42,8 +42,9 @@ DONOR_CHANNELS = [
 STATE_FILE = Path("state.json")
 INITIAL_FETCH_LIMIT = int(os.getenv("INITIAL_FETCH_LIMIT", "5"))  # birinchi ishga tushishda har kanaldan nechta post
 MAX_PAGES = int(os.getenv("MAX_PAGES", "3"))  # bitta kanaldan bir martada o'qiladigan sahifalar (har birida ~20 post)
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-flash-latest"
-GEMINI_PAUSE_SEC = float(os.getenv("GEMINI_PAUSE_SEC", "4"))  # bepul tarif limitiga tushmaslik uchun
+# Flash-Lite: bepul tarifda kuniga ~500 so'rov (oddiy Flash atigi ~20 ta beradi)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
+GEMINI_PAUSE_SEC = float(os.getenv("GEMINI_PAUSE_SEC", "13"))  # bepul tarif: daqiqasiga 5 ta so'rovdan oshmaslik uchun
 VIDEO_MAX_BYTES = 45 * 1024 * 1024  # bot orqali yuboriladigan video chegarasi (Bot API limiti 50 MB)
 PHOTO_MAX_BYTES = 9 * 1024 * 1024
 DRY_RUN = os.getenv("DRY_RUN", "").strip() == "1"  # 1 bo'lsa, kanalga yubormaydi, faqat logga yozadi
