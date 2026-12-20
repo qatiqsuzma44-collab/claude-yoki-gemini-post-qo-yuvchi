@@ -1,30 +1,49 @@
-# Kimyo Kanallari Avtomatik Filtr va Yig'uvchi (GitHub Actions + Gemini API)
+# Kimyo kanallaridan avtomatik yig'uvchi (sodda variant)
 
-Ushbu loyiha 6 ta o'zbekcha kimyo kanalidan (`@KimyoMilliySertifikat`, `@kimyo`, `@Attestatsiyakimyo_01`, `@icc_kimyo`, `@KimyoKitoblariOlami`, `@kimyoBM`) yangi postlarni **4 bosqichli filtr** orqali saralab, shaxsiy yopiq Telegram kanalingizga tartibli "pasport" formatida yig'ib boradi.
+Bu dastur 6 ta ochiq kimyo kanalidan (`@KimyoMilliySertifikat`, `@kimyo`, `@Attestatsiyakimyo_01`, `@icc_kimyo`, `@KimyoKitoblariOlami`, `@kimyoBM`) yangi postlarni o'qiydi. Reklama, kurs e'lonlari va dublikatlarni chiqarib tashlaydi, qolganini Gemini bilan tekshirib, yopiq Telegram kanalingizga tartibli ko'rinishda yuboradi.
 
-## Ishga tushirish (4 qadam)
+Dastur GitHub Actions'da **har 30 daqiqada o'zi ishlaydi**, kompyuteringiz yoqiq turishi shart emas.
 
-### 1. Fayllarni GitHub repozitoriyga yuklang
-Arxivni ochib, barcha fayllarni (`collector.py`, `requirements.txt`, `state.json`, `.github/workflows/collect.yml`) o'zingizning `claude-yoki-gemini-post-qo-yuvchi` repozitoriyngizga yuklang.
-*(Eslatma: repozitoriy **Private** bo'lishi tavsiya etiladi.)*
+## Nima ko'chiriladi
 
-### 2. Bir marta `TG_SESSION` oling
-PDF/DOCX fayllarni va albomlarni to'liq yuklab olish uchun Telethon sessiyasi kerak bo'ladi:
-1. [my.telegram.org](https://my.telegram.org) saytidan `API_ID` va `API_HASH` oling.
-2. Kompyuteringizda `pip install telethon` o'rnatib, `python get_session.py` ni bir marta ishga tushiring.
-3. Chiqqan uzun matnni (`TG_SESSION`) nusxalab oling.
+| Post turi | Yopiq kanalga nima keladi |
+| :--- | :--- |
+| Matnli masala, test | To'liq matn |
+| Rasm, albom | Rasmlarning o'zi (formula, grafik, jadval bo'lsa) yoki rasmdagi matn |
+| Kichik video (45 MB gacha) | Videoning o'zi |
+| Viktorina / so'rovnoma | Savol va variantlar matn ko'rinishida |
+| PDF, DOCX, audio, katta video | Nomi + asl postga havola (bosib yuklab olasiz) |
+| Reklama, tabrik, kurs e'loni | Kelmaydi |
+
+## Ishga tushirish (3 qadam)
+
+### 1. Bot yarating va kanalga qo'shing
+1. Telegramda **@BotFather** ga `/newbot` deb yozing, botga nom bering. U bergan **tokenni** saqlab qo'ying.
+2. Botni yopiq kanalingizga **admin** qilib qo'shing (xabar yuborish huquqi bilan).
+
+### 2. Kanal ID sini oling
+1. Kanalingizga istalgan xabar yozing (masalan, "test").
+2. Brauzerda shu manzilni oching (`TOKEN` o'rniga bot tokeningizni qo'ying):
+   `https://api.telegram.org/botTOKEN/getUpdates`
+3. Chiqqan matndan `"chat":{"id":-100...` qismini toping. **-100** bilan boshlanadigan son sizning kanal ID ingiz.
 
 ### 3. GitHub Secrets qo'shing
-Repozitoriyda **Settings → Secrets and variables → Actions → New repository secret** orqali quyidagilarni kiriting:
+Repozitoriyda **Settings → Secrets and variables → Actions → New repository secret** orqali 3 ta secret kiriting:
 
 | Secret nomi | Qiymati |
 | :--- | :--- |
-| `TG_API_ID` | my.telegram.org dan olingan raqam |
-| `TG_API_HASH` | my.telegram.org dan olingan hash |
-| `TG_SESSION` | `get_session.py` chiqarib bergan sessiya matni |
-| `GEMINI_API_KEY` | Google AI Studio dan olingan API kalit |
-| `TARGET_CHANNEL_ID` | Yopiq kanalingizning `-100...` ID si |
-| `BOT_TOKEN` | *(Ixtiyoriy)* `@BotFather` bot tokeni (matnli postlarni bot nomidan yuborish uchun) |
+| `GEMINI_API_KEY` | aistudio.google.com dan olingan API kalit |
+| `BOT_TOKEN` | @BotFather bergan token |
+| `TARGET_CHANNEL_ID` | 2-qadamda topilgan `-100...` son |
 
-### 4. Sinab ko'ring
-GitHub repozitoriyida **Actions → Kimyo Kanallardan Yig'ish → Run workflow** tugmasini bosing. Birinchi ishga tushishda har bir kanaldan oxirgi 5 tadan post tekshiriladi, keyingilarida esa har 30 daqiqada faqat yangi postlar yig'ib boriladi.
+### Sinab ko'ring
+**Actions → Kimyo Kanallardan Yig'ish → Run workflow** tugmasini bosing. Birinchi safar har kanaldan oxirgi 5 ta post tekshiriladi, keyin har 30 daqiqada faqat yangilari olinadi.
+
+## Qo'shimcha sozlamalar (shart emas)
+- **Kanallar ro'yxatini o'zgartirish:** `collector.py` faylining boshidagi `DONOR_CHANNELS` ro'yxatini tahrirlang.
+- **Gemini modelini tanlash:** standart holatda `gemini-flash-latest` (eng so'nggi Flash modeli) ishlatiladi. Boshqasini xohlasangiz, **Settings → Secrets and variables → Actions → Variables** bo'limida `GEMINI_MODEL` nomli o'zgaruvchi yarating.
+
+## Muammo bo'lsa
+- **"yangi post yo'q (yoki kanalning veb-sahifasi yopiq)"**: ba'zi kanallar veb-ko'rinishni o'chirib qo'ygan bo'ladi. Buni `https://t.me/s/KANAL_NOMI` manzilini brauzerda ochib tekshiring.
+- **Bot API xatosi**: bot kanalda admin ekanini va `TARGET_CHANNEL_ID` to'g'riligini tekshiring.
+- **Gemini xatosi**: API kalitni tekshiring. Post yo'qolmaydi, keyingi ishga tushishda qayta uriniladi.
