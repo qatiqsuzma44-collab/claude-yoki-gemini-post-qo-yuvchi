@@ -2,8 +2,8 @@ name: Kimyo Kanallardan Yig'ish
 
 on:
   schedule:
-    # Har soatning 13- va 43-daqiqasida (gavjum :00/:30 dan qochish uchun)
-    - cron: '13,43 * * * *'
+    # Har 15 daqiqada: soatning 8-, 23-, 38-, 53-daqiqalarida (gavjum :00/:30 dan qochish uchun)
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 
 permissions:
