@@ -1,14 +1,16 @@
 {
   "last_ids": {
-    "kimyo": 38431,
-    "Attestatsiyakimyo_01": 8947,
-    "icc_kimyo": 12174,
-    "kimyoBM": 6595
+    "kimyo": 38435,
+    "Attestatsiyakimyo_01": 8950,
+    "icc_kimyo": 12175,
+    "kimyoBM": 6595,
+    "KimyoMilliySertifikat": 8507
   },
   "seen_text_hashes": [
     "75b7f9594e9ab81bf8240b68e88d6ab2061ffaabc9de85d98bc5c9c7a21ebeb7"
   ],
   "seen_file_sigs": [
-    "kimyovariant19122026pdf:91.1kb"
+    "kimyovariant19122026pdf:91.1kb",
+    "msoksidlanishqaytarilishpdf:64.7kb"
   ]
 }
