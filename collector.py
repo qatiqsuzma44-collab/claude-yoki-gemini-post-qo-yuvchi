@@ -366,24 +366,32 @@ def analyze_with_gemini(client: genai.Client, prompt_text: str, images: list[byt
     parts: list[Any] = [prompt_text]
     for img in images[:3]:
         parts.append(types.Part.from_bytes(data=img, mime_type="image/jpeg"))
-    try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=parts,
-            config=types.GenerateContentConfig(
-                system_instruction=GEMINI_SYSTEM_PROMPT,
-                response_mime_type="application/json",
-            ),
-        )
-        raw = (resp.text or "").strip()
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-        result = json.loads(raw)
-        if isinstance(result, list):
-            result = result[0] if result else {}
-        return result if isinstance(result, dict) else None
-    except Exception as exc:  # noqa: BLE001
-        log.error("Gemini xatosi: %s", exc)
-        return None
+    for attempt in range(3):
+        try:
+            resp = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=parts,
+                config=types.GenerateContentConfig(
+                    system_instruction=GEMINI_SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                ),
+            )
+            raw = (resp.text or "").strip()
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+            result = json.loads(raw)
+            if isinstance(result, list):
+                result = result[0] if result else {}
+            return result if isinstance(result, dict) else None
+        except Exception as exc:  # noqa: BLE001
+            busy = any(s in str(exc) for s in ("503", "UNAVAILABLE", "overloaded"))
+            if busy and attempt < 2:
+                wait = 20 * (attempt + 1)
+                log.warning("Gemini band (503), %s soniyadan keyin qayta uriniladi...", wait)
+                time.sleep(wait)
+                continue
+            log.error("Gemini xatosi: %s", exc)
+            return None
+    return None
 
 
 # ---------------------------------------------------------------------------
