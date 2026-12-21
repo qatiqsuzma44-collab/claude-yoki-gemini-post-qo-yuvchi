@@ -1,6 +1,6 @@
 {
   "last_ids": {
-    "kimyo": 38442,
+    "kimyo": 38455,
     "Attestatsiyakimyo_01": 8950,
     "icc_kimyo": 12175,
     "kimyoBM": 6597,
@@ -8,7 +8,8 @@
   },
   "seen_text_hashes": [
     "75b7f9594e9ab81bf8240b68e88d6ab2061ffaabc9de85d98bc5c9c7a21ebeb7",
-    "9c85d53daaa08c950cf1b48f88f77d8198485fa7e725cdb8b2a3ebfe025eb951"
+    "9c85d53daaa08c950cf1b48f88f77d8198485fa7e725cdb8b2a3ebfe025eb951",
+    "d3438e46dc9944d2773db8db7dda3d7404318d044cfc69b3af99d06aca3b6fd0"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
@@ -16,6 +17,16 @@
     "3variantmockuzpdf:455.5kb",
     "3variantmockrupdf:588.7kb",
     "3variantmockyangijavoblarruspdf:451kb",
-    "3variantmockyangijavoblarpdf:434.5kb"
+    "3variantmockyangijavoblarpdf:434.5kb",
+    "529pdf:1mb",
+    "530pdf:1.1mb",
+    "531pdf:859.2kb",
+    "532pdf:866.9kb",
+    "533pdf:919.2kb",
+    "534pdf:850.6kb",
+    "535pdf:891.7kb",
+    "536pdf:917kb",
+    "537pdf:888.7kb",
+    "538pdf:858.1kb"
   ]
 }
