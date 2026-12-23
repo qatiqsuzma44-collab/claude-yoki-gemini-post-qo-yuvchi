@@ -1,10 +1,10 @@
 {
   "last_ids": {
-    "kimyo": 38469,
+    "kimyo": 38476,
     "Attestatsiyakimyo_01": 8950,
     "icc_kimyo": 12177,
     "kimyoBM": 6601,
-    "KimyoMilliySertifikat": 8512
+    "KimyoMilliySertifikat": 8517
   },
   "seen_text_hashes": [
     "75b7f9594e9ab81bf8240b68e88d6ab2061ffaabc9de85d98bc5c9c7a21ebeb7",
@@ -27,6 +27,9 @@
     "535pdf:891.7kb",
     "536pdf:917kb",
     "537pdf:888.7kb",
-    "538pdf:858.1kb"
+    "538pdf:858.1kb",
+    "azotliorganikbirikmalar5variantjavoblarbilanpdf:1.1mb",
+    "peptidlarvaoqsillaryechimlarpdf:826kb",
+    "ymb2026newnazariyayangilanganpdf:1.8mb"
   ]
 }
