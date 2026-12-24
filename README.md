@@ -1,6 +1,6 @@
 # Kimyo kanallaridan avtomatik yig'uvchi (sodda variant)
 
-Bu dastur 6 ta ochiq kimyo kanalidan (`@KimyoMilliySertifikat`, `@kimyo`, `@Attestatsiyakimyo_01`, `@icc_kimyo`, `@KimyoKitoblariOlami`, `@kimyoBM`) yangi postlarni o'qiydi. Reklama, kurs e'lonlari va dublikatlarni chiqarib tashlaydi, qolganini Gemini bilan tekshirib, yopiq Telegram kanalingizga tartibli ko'rinishda yuboradi.
+Bu dastur 7 ta ochiq kimyo kanalidan (`@KimyoMilliySertifikat`, `@kimyo`, `@Attestatsiyakimyo_01`, `@icc_kimyo`, `@KimyoKitoblariOlami`, `@kimyoBM`, `@AzizbekMaripov_Kimyo`) yangi postlarni o'qiydi. Reklama, kurs e'lonlari va dublikatlarni chiqarib tashlaydi, qolganini Gemini bilan tekshirib, yopiq Telegram kanalingizga tartibli ko'rinishda yuboradi.
 
 Dastur GitHub Actions'da **har 30 daqiqada o'zi ishlaydi**, kompyuteringiz yoqiq turishi shart emas.
 

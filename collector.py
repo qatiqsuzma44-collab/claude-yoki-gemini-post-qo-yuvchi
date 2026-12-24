@@ -37,6 +37,7 @@ DONOR_CHANNELS = [
     "icc_kimyo",
     "KimyoKitoblariOlami",
     "kimyoBM",
+    "AzizbekMaripov_Kimyo",
 ]
 
 STATE_FILE = Path("state.json")
