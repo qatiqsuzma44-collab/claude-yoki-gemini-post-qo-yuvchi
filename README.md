@@ -13,6 +13,7 @@ Dastur GitHub Actions'da **har 30 daqiqada o'zi ishlaydi**, kompyuteringiz yoqiq
 | Kichik video (45 MB gacha) | Videoning o'zi |
 | Viktorina / so'rovnoma | Savol va variantlar matn ko'rinishida |
 | PDF, DOCX, audio, katta video | Nomi + asl postga havola (bosib yuklab olasiz) |
+| Yuklab bo'lmaydigan test (bot, Google Forms, test sayti, himoyalangan kanal) | Test nomi va havolasi (`#Onlayn_test`) |
 | Reklama, tabrik, kurs e'loni | Kelmaydi |
 
 ## Ishga tushirish (3 qadam)

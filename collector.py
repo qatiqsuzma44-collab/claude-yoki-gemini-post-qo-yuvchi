@@ -76,7 +76,25 @@ SIGNATURE_LINE_PATTERNS = [
     re.compile(r"@[a-zA-Z0-9_]{4,}\s*[|•—\-]\s*@[a-zA-Z0-9_]{4,}"),
 ]
 
+# Yuklab bo'lmaydigan onlayn testlar: bot, Google Forms va test saytlari havolalari
+TEST_LINK_RE = re.compile(
+    r"^(?:https?://)?(?:"
+    r"(?:t|telegram)\.me/[a-z0-9_]*bot(?:[/?].*)?$"
+    r"|forms\.gle/|docs\.google\.com/forms/"
+    r"|(?:[\w-]+\.)*(?:quizizz|wayground|kahoot|onlinetestpad|testmoz|quizlet|wordwall|netlify|vercel)\.[a-z]+(?:/|$)"
+    r")",
+    re.IGNORECASE,
+)
+# Boshqa kanaldagi postga havola (masalan, yuklab olish yopilgan kanaldagi test fayli)
+POST_LINK_RE = re.compile(r"^(?:https?://)?t\.me/([a-z0-9_]+)/\d+(?:\?.*)?$", re.IGNORECASE)
+TEST_WORD_RE = re.compile(r"\b(?:test|viktorina|quiz|imtihon|mock|yozma ish|variant)", re.IGNORECASE)
+# Test o'zi emas, uning natijasi yoki tugagani haqidagi postlar
+TEST_RESULT_RE = re.compile(
+    r"natija|reyting|yakunlandi|tugadi|eng qiyin savol|g['‘’ʻʼ]?olib", re.IGNORECASE
+)
+
 CATEGORY_DEFAULT_TAG = {
+    "ONLAYN_TEST": "#Onlayn_test",
     "TEST_MASALA": "#DTM",
     "NAZARIYA_SHPARGALKA": "#Nazariya",
     "OLIMPIADA": "#Olimpiada",
@@ -94,6 +112,7 @@ QABUL QILINADIGAN TOIFALAR (keep: true):
 - NAZARIYA_SHPARGALKA — formulalar, reaksiya jadvallari, qoidalar, mnemonika.
 - OLIMPIADA — maktab, tuman, viloyat va respublika bosqichi kimyo masalalari.
 - KITOB_DARSLIK — kimyodan darsliklar, qo'llanmalar, test to'plamlari (PDF/DOCX/PPTX/XLSX).
+- ONLAYN_TEST — bot, Google Forms sayt yoki boshqa kanaldagi post orqali beriladigan kimyo testi, varianti yoki yozma ishi, shu jumladan ularning yechimlari (post matnida "ONLAYN TEST HAVOLASI" ko'rsatiladi). "Test boshlandi" degan e'lon bo'lsa ham QABUL QILINADI. Faqat boshqa fan testi, pullik test yoki test natijalari bo'lsa rad et. clean_text ga test nomi, sanasi, savollar soni va vaqtini yoz.
 - VIDEO_TAHLIL — aniq bir kimyo mavzusi yoki masalasining yechimi tushuntirilgan video yoki havola.
 
 RAD ETILADIGAN TOIFALAR (keep: false):
@@ -162,6 +181,20 @@ def _bg_url(tag: Tag | None) -> str:
     return m.group(1) if m else ""
 
 
+def collect_test_links(block: Tag, channel: str) -> list[str]:
+    """Postdagi (matn va tugmalardagi) onlayn test havolalarini takrorsiz qaytaradi."""
+    links: list[str] = []
+    for a in block.select(".tgme_widget_message_text a[href], a.tgme_widget_message_inline_button[href]"):
+        if a.find_parent(class_="tgme_widget_message_reply"):
+            continue
+        href = a["href"].strip()
+        post_link = POST_LINK_RE.search(href)
+        other_channel = bool(post_link and post_link.group(1).lower() != channel.lower())
+        if (TEST_LINK_RE.search(href) or other_channel) and href not in links:
+            links.append(href)
+    return links
+
+
 def _html_text(node: Tag) -> str:
     """Post matnini qatorlar va foydali havolalar bilan oddiy matnga aylantiradi."""
     for br in node.find_all("br"):
@@ -187,6 +220,8 @@ def parse_post(block: Tag, channel: str) -> dict[str, Any] | None:
         post_id = int(data_post.split("/")[-1])
     except ValueError:
         return None
+
+    test_links = collect_test_links(block, channel)  # _html_text havolalarni o'zgartirishidan oldin
 
     # Asosiy matn (javob qilingan xabardagi iqtibos matni emas)
     text = ""
@@ -239,7 +274,13 @@ def parse_post(block: Tag, channel: str) -> dict[str, Any] | None:
         "documents": documents,
         "has_audio": has_audio,
         "poll": poll,
+        "test_links": test_links,
     }
+
+
+def is_online_test(post: dict[str, Any]) -> bool:
+    text = post["text"]
+    return bool(post["test_links"] and TEST_WORD_RE.search(text) and not TEST_RESULT_RE.search(text))
 
 
 def fetch_page(channel: str, before: int | None = None) -> list[dict[str, Any]]:
@@ -359,6 +400,8 @@ def describe_post_for_gemini(post: dict[str, Any], text: str) -> str:
     if post["poll"]:
         lines.append("So'rovnoma/viktorina savoli: " + post["poll"]["question"])
         lines.append("Variantlar: " + " | ".join(post["poll"]["options"]))
+    if is_online_test(post):
+        lines.append("ONLAYN TEST HAVOLASI: " + ", ".join(post["test_links"]))
     lines.append("Post matni:\n" + (text or "(Matnsiz, faqat media/fayl)"))
     return "\n".join(lines)
 
@@ -431,6 +474,8 @@ def attachment_notes(post: dict[str, Any], video_sent: bool) -> str:
     if post["has_audio"]:
         notes.append("🎧 Audio")
     lines = notes[:]
+    if is_online_test(post):
+        lines.extend(f"📝 Test havolasi: {link}" for link in post["test_links"])
     if notes:
         lines.append(f"⬇️ Yuklab olish: {post['link']}")
     else:
@@ -528,11 +573,13 @@ def process_post(post: dict[str, Any], state: dict[str, Any], gemini: genai.Clie
     if text and has_hard_block(text):
         log.info("%s: qattiq blok bilan rad etildi.", tag)
         return "skipped"
-    if not has_media and len(text) < 40:
+    online_test = is_online_test(post)
+    if not has_media and not online_test and len(text) < 40:
         log.info("%s: juda qisqa matn, o'tkazib yuborildi.", tag)
         return "skipped"
 
-    text_hash = compute_text_hash(text) if text else ""
+    # Onlayn test e'lonlarining matni ko'pincha bir xil, lekin har biri alohida test
+    text_hash = compute_text_hash(text) if text and not online_test else ""
     if text_hash and text_hash in state["seen_text_hashes"]:
         log.info("%s: matn dublikati.", tag)
         return "skipped"
