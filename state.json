@@ -1,15 +1,18 @@
 {
   "last_ids": {
-    "kimyo": 38477,
+    "kimyo": 38539,
     "Attestatsiyakimyo_01": 8950,
-    "icc_kimyo": 12179,
+    "icc_kimyo": 12181,
     "kimyoBM": 6601,
-    "KimyoMilliySertifikat": 8582
+    "KimyoMilliySertifikat": 8582,
+    "AzizbekMaripov_Kimyo": 2433,
+    "Kimyo_Yangiliklari": 1891
   },
   "seen_text_hashes": [
     "75b7f9594e9ab81bf8240b68e88d6ab2061ffaabc9de85d98bc5c9c7a21ebeb7",
     "9c85d53daaa08c950cf1b48f88f77d8198485fa7e725cdb8b2a3ebfe025eb951",
-    "d3438e46dc9944d2773db8db7dda3d7404318d044cfc69b3af99d06aca3b6fd0"
+    "d3438e46dc9944d2773db8db7dda3d7404318d044cfc69b3af99d06aca3b6fd0",
+    "7b6911d7ebd437ad2df29b57b53e4c779ac8a5f41907cd06e2e6d550960c5451"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
@@ -30,6 +33,11 @@
     "538pdf:858.1kb",
     "azotliorganikbirikmalar5variantjavoblarbilanpdf:1.1mb",
     "peptidlarvaoqsillaryechimlarpdf:826kb",
-    "ymb2026newnazariyayangilanganpdf:1.8mb"
+    "ymb2026newnazariyayangilanganpdf:1.8mb",
+    "09mavzu_stexiometrik_qonunlardocx:40kb",
+    "13mavzu_oksidlardocx:39.4kb",
+    "28mavzu_davr_va_guruhlarda_xossalarning_ozgarishidocx:38.7kb",
+    "41mavzu_oksidlanishqaytarilish_reaksiyalaridocx:38.9kb",
+    "yettiprobirkasifatanalizihtml:12.7kb"
   ]
 }
