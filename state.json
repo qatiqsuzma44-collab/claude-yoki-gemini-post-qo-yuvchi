@@ -2,10 +2,10 @@
   "last_ids": {
     "kimyo": 38551,
     "Attestatsiyakimyo_01": 8950,
-    "icc_kimyo": 12184,
+    "icc_kimyo": 12186,
     "kimyoBM": 6602,
     "KimyoMilliySertifikat": 8590,
-    "AzizbekMaripov_Kimyo": 2439,
+    "AzizbekMaripov_Kimyo": 2440,
     "Kimyo_Yangiliklari": 1891
   },
   "seen_text_hashes": [
@@ -13,7 +13,8 @@
     "9c85d53daaa08c950cf1b48f88f77d8198485fa7e725cdb8b2a3ebfe025eb951",
     "d3438e46dc9944d2773db8db7dda3d7404318d044cfc69b3af99d06aca3b6fd0",
     "7b6911d7ebd437ad2df29b57b53e4c779ac8a5f41907cd06e2e6d550960c5451",
-    "b05c98cd7d0623d8ee99290ce0b1801e772f798d05a5bdbf5764dc73f1971733"
+    "b05c98cd7d0623d8ee99290ce0b1801e772f798d05a5bdbf5764dc73f1971733",
+    "14184691b69a33a401f3d86beda6088a93f05a0bdd01c5bcc54234a9577f21ae"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
@@ -40,6 +41,7 @@
     "28mavzu_davr_va_guruhlarda_xossalarning_ozgarishidocx:38.7kb",
     "41mavzu_oksidlanishqaytarilish_reaksiyalaridocx:38.9kb",
     "yettiprobirkasifatanalizihtml:12.7kb",
-    "9vvarinatpdf:3.8mb"
+    "9vvarinatpdf:3.8mb",
+    "25dekabrkimyomaxsustestlaryechimlarpdf:25.3kb"
   ]
 }
