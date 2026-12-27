@@ -3,7 +3,7 @@
     "kimyo": 38570,
     "Attestatsiyakimyo_01": 8950,
     "icc_kimyo": 12186,
-    "kimyoBM": 6621,
+    "kimyoBM": 6622,
     "KimyoMilliySertifikat": 8592,
     "AzizbekMaripov_Kimyo": 2442,
     "Kimyo_Yangiliklari": 1891
@@ -16,7 +16,8 @@
     "b05c98cd7d0623d8ee99290ce0b1801e772f798d05a5bdbf5764dc73f1971733",
     "14184691b69a33a401f3d86beda6088a93f05a0bdd01c5bcc54234a9577f21ae",
     "39235c5aabf931caf83857bf602373a416c003754724d02e18a5a4d6a57488a6",
-    "06ea3151fcb3d058fa0ebddeecb70aacab49030e87f3d951f309911397fbf3a8"
+    "06ea3151fcb3d058fa0ebddeecb70aacab49030e87f3d951f309911397fbf3a8",
+    "1da67f7cb1a6da0c01ea8776fe0e23b1bc3cbf27c40c230e9c40742ac4934067"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
@@ -46,6 +47,7 @@
     "9vvarinatpdf:3.8mb",
     "25dekabrkimyomaxsustestlaryechimlarpdf:25.3kb",
     "4variantmockmustahkamlashrupdf:516.2kb",
-    "4variantmockmustahkamlashuzpdf:491kb"
+    "4variantmockmustahkamlashuzpdf:491kb",
+    "lecture_group_142020_uzpdf:2.1mb"
   ]
 }
