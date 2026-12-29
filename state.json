@@ -1,11 +1,11 @@
 {
   "last_ids": {
-    "kimyo": 38578,
+    "kimyo": 38586,
     "Attestatsiyakimyo_01": 8950,
     "icc_kimyo": 12187,
-    "kimyoBM": 6624,
-    "KimyoMilliySertifikat": 8599,
-    "AzizbekMaripov_Kimyo": 2444,
+    "kimyoBM": 6629,
+    "KimyoMilliySertifikat": 8611,
+    "AzizbekMaripov_Kimyo": 2445,
     "Kimyo_Yangiliklari": 1891
   },
   "seen_text_hashes": [
@@ -22,7 +22,9 @@
     "093b4ad48f022daa58f4678218dde42fad6658d95e5c1251d16f454cf58c7349",
     "c09bb4a5ff3af8d33f284a54e1d265bdc884e07cb89c59ea0e457e3ff6844ba8",
     "8ac80d32214049c2f38b4fd79c200f3745f828705b11c95148b05bb233f4781e",
-    "f41b12cfb4f7a5a7981feb6411b4c15080b1230b73b67c88035b741f9906edf8"
+    "f41b12cfb4f7a5a7981feb6411b4c15080b1230b73b67c88035b741f9906edf8",
+    "7068ed94d62bd2c1a1b5cf7f0b6afa96e05b28fd936034b9f3628b1592b89f8b",
+    "2ad44536941152b304ca1c302a7b8361dd0021062d5a54470c897fc3257e646a"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
