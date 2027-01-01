@@ -1,11 +1,11 @@
 {
   "last_ids": {
-    "kimyo": 38599,
+    "kimyo": 38608,
     "Attestatsiyakimyo_01": 8950,
     "icc_kimyo": 12192,
     "kimyoBM": 6634,
     "KimyoMilliySertifikat": 8615,
-    "AzizbekMaripov_Kimyo": 2452,
+    "AzizbekMaripov_Kimyo": 2462,
     "Kimyo_Yangiliklari": 1891
   },
   "seen_text_hashes": [
@@ -25,7 +25,9 @@
     "f41b12cfb4f7a5a7981feb6411b4c15080b1230b73b67c88035b741f9906edf8",
     "7068ed94d62bd2c1a1b5cf7f0b6afa96e05b28fd936034b9f3628b1592b89f8b",
     "2ad44536941152b304ca1c302a7b8361dd0021062d5a54470c897fc3257e646a",
-    "56dad91ebbe8c28eaeee3de9c47890c3dcf1e4bdee7a8b2375430581563dc296"
+    "56dad91ebbe8c28eaeee3de9c47890c3dcf1e4bdee7a8b2375430581563dc296",
+    "a24a094630b99b2a8ae5814ede7f8bc0265ea990caf9aaeb5417d83ff7a6ae00",
+    "ccf1e9b653d798699c6404336ea3efc0eb39ba0d17efed3da4baf54153baa05b"
   ],
   "seen_file_sigs": [
     "kimyovariant19122026pdf:91.1kb",
@@ -57,6 +59,8 @@
     "4variantmockmustahkamlashrupdf:516.2kb",
     "4variantmockmustahkamlashuzpdf:491kb",
     "lecture_group_142020_uzpdf:2.1mb",
-    "kvant_umumiy_kimyo_namuna_2pdf:13mb"
+    "kvant_umumiy_kimyo_namuna_2pdf:13mb",
+    "masteryozmaish41masalashartvayechimpdf:776.5kb",
+    "19_gibridlanish__molekula_shakli_va_kristall_panjara_nazariyapdf:146.7kb"
   ]
 }
